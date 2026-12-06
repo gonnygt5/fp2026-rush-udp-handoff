@@ -2,9 +2,10 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<meta name="description" content="混雑モードの合図の渡し書きの入口。屋外 12 秒版とフィナーレ最短版の 2 ページ。">
 <title>混雑モードの合図の渡し書き</title>
 <style>
 :root{--bg:#f8f6f1;--fg:#222;--muted:#666;--line:#ddd;--hd:#eee8dc;--accent:#b0413e;--box:#fff;--ok:#1f7a3a;--ng:#b3261e;--na:#555}
@@ -37,89 +38,23 @@ nav.toc a{border:1px solid var(--line);background:var(--box);border-radius:999px
   table.cards td::before{content:attr(data-label);display:block;font-size:12px;color:var(--muted);font-weight:normal}
   table.cards td.w{background:var(--hd)}
 }
+.st{display:inline-block;border-radius:4px;padding:0 6px;margin:1px 0;font-size:13px;font-weight:bold;white-space:nowrap}
+.st.app{background:#dbeedd;color:#1f5a2c}.st.no{background:#f6dcda;color:#8a1f17}.st.tbd{background:#ece6d6;color:#5b4a1d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .st.app{background:#1f3a25;color:#9be0ad}:root:not([data-theme="light"]) .st.no{background:#4a2220;color:#ffb4ab}:root:not([data-theme="light"]) .st.tbd{background:#3a3424;color:#e6d39a}}
+.big{font-size:20px;font-weight:bold}
+.links{display:grid;gap:12px;margin:20px 0}
+.links a{display:block;border:1px solid var(--line);background:var(--box);border-left:5px solid var(--accent);border-radius:6px;padding:14px 16px;color:var(--fg);text-decoration:none;font-size:18px;font-weight:bold}
+.links a span{display:block;font-size:13px;font-weight:normal;color:var(--muted)}
 </style>
 </head>
 <body><main>
-<h1>混雑モード（短縮版）の合図の渡し書き<br><span style="font-size:16px">屋外筐体・フィナーレ子機 → ダイアハート・台座・演出用マイコン</span></h1>
-<p class="muted">2026-12-06 版。混雑時に体験を短くする「混雑モード」で、光と音を短い版にしていただくための 1 枚です。
-屋外筐体は 1 回の演出を<b>通常 約 23 秒 → 混雑 12 秒</b>に、フィナーレ子機は場面の間を詰めています。
-番号の読み方: 「seq 11」などは各機器へ送っている演出番号です。時刻は書いてある「0 秒」の瞬間からの秒です。</p>
 
-<nav class="toc" aria-label="このページの中">
-<a href="#ask">お願いしたいもの</a><a href="#kiosk">1. 屋外筐体</a><a href="#sound">屋外の短い音</a><a href="#finale">2. フィナーレ子機</a><a href="#other">3. 関係しない台</a><a href="#open">確認したいこと</a>
+<h1>混雑モードの合図の渡し書き</h1>
+<p class="muted">2026-12-06 13:00 更新。屋外とフィナーレでページを分けました。</p>
+<nav class="links">
+<a href="outdoor/index.html">屋外筐体 12 秒版の合図<span>マイコン（台座）とダイアハートへの番号・12.0 秒の seq 0・反映の状態</span></a>
+<a href="finale/index.html">フィナーレ子機 最短版の合図<span>子機から演出用マイコン・ダイアハート・台座への番号と送る瞬間・反映の状態</span></a>
 </nav>
 
-<h2 id="ask">お願いしたいもの（まとめ）</h2>
-<table class="cards">
-<tr><th>どういう時に出る合図か</th><th>相手</th><th>作っていただきたいもの</th><th>番号の案</th><th>入ったあと</th></tr>
-<tr><td class="w" data-label="どういう時に出る合図か">屋外: ランタンを台に置いて演出が始まった瞬間（混雑モード中）</td><td data-label="相手">屋外のダイアハート（Point01〜07）</td><td data-label="作っていただきたいもの">12.0 秒の光。音は下の「屋外の短い音」の 3 本（その台の曲）。最後は待機につながる形に</td><td data-label="番号の案"><b>赤 15・黄 25・青 35</b></td><td data-label="入ったあと">こちらで設定を 1 行変えて、混雑モード中はこの番号を送る（アプリの入れ替え不要）</td></tr>
-<tr><td class="w" data-label="どういう時に出る合図か">屋外: 同じ瞬間に台座へ</td><td data-label="相手">屋外の台座（ランタンの LED）</td><td data-label="作っていただきたいもの">12.0 秒で自分で待機へ戻る短い版（台座のプログラムの担当の方とご相談ください）</td><td data-label="番号の案">赤 14〜16・黄 24〜26・青 34〜36</td><td data-label="入ったあと">アプリの直しが要る（こちら）。入るまでの手当として「台座へも 12 秒で seq 0 を送る」も可能</td></tr>
-<tr><td class="w" data-label="どういう時に出る合図か">フィナーレ: 来場者が瓶に触れた瞬間（混雑モード中）</td><td data-label="相手">子機のダイアハート・演出用マイコン</td><td data-label="作っていただきたいもの">震え〜弾けを短く、光の柱を約 1.3 秒に</td><td data-label="番号の案"><b>赤 44・黄 45・青 46</b></td><td data-label="入ったあと">混雑モード中だけこの番号を送るようこちらで直す</td></tr>
-<tr><td class="w" data-label="どういう時に出る合図か">フィナーレ: お礼の一輪が出る瞬間（混雑モード中）</td><td data-label="相手">同上</td><td data-label="作っていただきたいもの"><b>9 秒以内</b>で収まる版（さらに縮める場合は 6 秒以内）</td><td data-label="番号の案"><b>赤 64・黄 65・青 66</b></td><td data-label="入ったあと">同上</td></tr>
-<tr><td class="w" data-label="どういう時に出る合図か">フィナーレ: 光が戻る瞬間（さらに縮める場合だけ）</td><td data-label="相手">同上</td><td data-label="作っていただきたいもの">3 秒で一輪につながる版</td><td data-label="番号の案">赤 54・黄 55・青 56</td><td data-label="入ったあと">同上（いまの混雑モードでは不要）</td></tr>
-</table>
-<p class="muted">フィナーレの番号の決め方: 10 の位＝場面（4 触れた・5 光が戻る・6 お礼の一輪）、1 の位＝色（通常 1 赤・2 黄・3 青／<b>混雑 4 赤・5 黄・6 青</b>）。
-屋外は 10 の位が色、1 の位が版（1・2＝照明 A/B、<b>5＝12 秒版</b>）で、向きが違います。取り違えないよう機器ごとに分けて書いています。</p>
-
-<h2 id="kiosk">1. 屋外筐体（7 台）</h2>
-<div class="when"><b>どういう時に出る合図か</b>来場者がランタンを台に置き、色と演出が決まった瞬間（置いてから約 0.05 秒）に、ダイアハートと台座へ同時に送ります。演出が終わる頃にダイアハートへだけ待機（seq 0）を送ります。ほかに 17:00 と 21:00 に営業の切り替えの合図。</div>
-<p>会場の 7 台とも、いまは<b>混雑モード（12 秒）が入っています</b>。ただしダイアハートへの番号は通常のまま（seq 11〜32）なので、23 秒の光と音が 12 秒で待機に切られ、最後の「ランタンへ吸い込まれる」所（18.5〜20.8 秒）が出ていません。</p>
-
-<h3>ダイアハート</h3>
-<table class="cards">
-<tr><th>どういう時に出る合図か</th><th>番号</th><th>演出のどの瞬間に送るか</th><th>今の長さ</th><th>短縮で要る長さ</th><th>判定</th><th>番号の案</th></tr>
-<tr><td class="w" data-label="どういう時に出る合図か">通常の演出が始まった時</td><td data-label="番号">seq 11/12・21/22・31/32（色 × 照明 A/B）</td><td data-label="演出のどの瞬間に送るか">置いた瞬間＝0 秒。動画と音は約 0.5 秒後に頭から</td><td data-label="今の長さ">23.0 秒</td><td data-label="短縮で要る長さ">23 秒のまま</td><td data-label="判定" class="ok">合っている</td><td data-label="番号の案">そのまま残す（混雑モードを切った時に使う）</td></tr>
-<tr><td class="w" data-label="どういう時に出る合図か">混雑モードの演出が始まった時</td><td data-label="番号">いまは上と同じ番号が出ている</td><td data-label="演出のどの瞬間に送るか">置いた瞬間＝0 秒。待機（seq 0）は <b>12.0 秒</b>で送る</td><td data-label="今の長さ">23.0 秒の途中で切られる</td><td data-label="短縮で要る長さ"><b>12.0 秒</b></td><td data-label="判定" class="ng">合っていない</td><td data-label="番号の案"><b>赤 15・黄 25・青 35</b>（A・B 共通）</td></tr>
-<tr><td class="w" data-label="どういう時に出る合図か">演出が終わって待機に戻る時</td><td data-label="番号">seq 0</td><td data-label="演出のどの瞬間に送るか">通常 23.5 秒／混雑 12.0 秒／7 つそろった回 27.5 秒。ほかに 17:00 と起動時</td><td data-label="今の長さ">60 秒ループ</td><td data-label="短縮で要る長さ">—</td><td data-label="判定" class="na">時刻に関係しない</td><td data-label="番号の案">—</td></tr>
-<tr><td class="w" data-label="どういう時に出る合図か">営業時間が終わった時</td><td data-label="番号">seq 99（消灯）</td><td data-label="演出のどの瞬間に送るか">21:00 以降（演出中なら終わってから）</td><td data-label="今の長さ">2 秒ループ</td><td data-label="短縮で要る長さ">—</td><td data-label="判定" class="na">時刻に関係しない</td><td data-label="番号の案">—</td></tr>
-</table>
-<p class="muted">7 つそろった回は混雑モードでもふだんの尺（約 27 秒）のままです。</p>
-
-<h3>台座（ランタンの LED）</h3>
-<table class="cards">
-<tr><th>どういう時に出る合図か</th><th>番号</th><th>演出のどの瞬間に送るか</th><th>今の長さ</th><th>短縮で要る長さ</th><th>判定</th><th>番号の案</th></tr>
-<tr><td class="w" data-label="どういう時に出る合図か">演出が始まった時（通常・混雑とも）</td><td data-label="番号">seq 11〜13・21〜23・31〜33（色 × 3 種）</td><td data-label="演出のどの瞬間に送るか">置いた瞬間＝0 秒（2 回続けて）。<b>終わりの合図は送らない</b>（台座が自分で待機へ戻る）</td><td data-label="今の長さ">23.0 秒で自動で待機へ</td><td data-label="短縮で要る長さ"><b>12.0 秒</b></td><td data-label="判定" class="ng">合っていない</td><td data-label="番号の案">赤 14〜16・黄 24〜26・青 34〜36（台座の担当の方と決める）</td></tr>
-<tr><td class="w" data-label="どういう時に出る合図か">待機・営業時間外</td><td data-label="番号">seq 0／OFF</td><td data-label="演出のどの瞬間に送るか">seq 0 は 17:00・起動時・演出を取りやめた時。OFF は 21:00 以降 1 分ごと</td><td data-label="今の長さ">—</td><td data-label="短縮で要る長さ">—</td><td data-label="判定" class="na">時刻に関係しない</td><td data-label="番号の案">—</td></tr>
-</table>
-<p>いまの混雑モードでの台座の動き: 置く → 台座とダイアハートに同時に色 → 12.0 秒でダイアハートだけ待機 → 12.4 秒で画面が待機になり次の人を受け付ける。
-<b>台座には何も届かないので 23.0 秒まで光り続け</b>、そのあと自分で待機へ戻ります。次の人が 12.4〜23 秒の間に置くと、台座は新しい番号で頭から始め直します。
-混んでいる時は台座の最後の吸い込みがほぼ出ず、空いている時は画面が待機なのに台座だけ約 11 秒光っている、という状態です。</p>
-
-<h3 id="sound">屋外の短い音（ダイアハート用・21 本）</h3>
-<ul>
-<li>置き場: Google ドライブ <code>FlowerPark2026/FromGoto/Outdoor_Sound_20s_20261130_v2/Rush_12s_20261206/</code>（例 <code>Blue_01_Bara_Rush12_seq35_12.0s.wav</code>・12.0 秒・48kHz）。README つき</li>
-<li>23 秒版の音を<b>映像と同じ所で切ってつないだ</b>もので、中身の音は 23 秒版と同じです。光も同じ所で切れば映像と合います</li>
-<li>切り方（23 秒版の秒）: 頭〜6.3 秒（咲く〜満開）＋ほどける〜GET の 3.95 秒＋地図の頭 1.8 秒＋崩れ・ワイプ 0.7 秒を、0.25 秒ずつ重ねてつないだ形</li>
-<li>音は台ごとの曲です（ファイル名の 1〜7 ＝ Point01〜07）。各ポイントのダイアハートには、その台の赤・黄・青の 3 本を入れてください</li>
-</ul>
-
-<h2 id="finale">2. フィナーレ子機（L・R）</h2>
-<div class="when"><b>どういう時に出る合図か</b>子機の場面が切り替わる瞬間に送ります（決まった秒ではありません）。ランタンを読めて花束ができた時・瓶に触れた時・瓶が弾けて解き放った時・光が戻る時・お礼の一輪が出る時・待機の画面に戻った時。親機からは照明・台座・ダイアハートへは何も送りません。</div>
-<p>演出用マイコンとダイアハートには<b>同じ番号を同じ瞬間に</b>送ります。時刻は<b>瓶に触れた瞬間＝0 秒</b>。合図は場面の瞬間に送るので、尺を縮めても<b>時刻は自動でずれて合います</b>。合わないのは中身の長さで、下の表の 2 か所です。</p>
-<table class="cards">
-<tr><th>どういう時に出る合図か</th><th>相手</th><th>番号</th><th>演出のどの瞬間に送るか（通常）</th><th>混雑（いま）の時刻</th><th>今の中身の長さ</th><th>短縮で要る長さ</th><th>判定</th><th>番号の案</th></tr>
-<tr><td class="w" data-label="どういう時に出る合図か">ランタンを読めて花束ができた時</td><td data-label="相手">台座・演出用・ダイアハート</td><td data-label="番号">seq 1</td><td data-label="演出のどの瞬間に送るか（通常）">触れる 約 3.6 秒前（台座・演出用は 14.5 秒おきに送り直し）</td><td data-label="混雑（いま）の時刻">触れる 3 秒前（自動で触れる）</td><td data-label="今の中身の長さ">台座: くるくる 15 秒で待機へ</td><td data-label="短縮で要る長さ">—</td><td data-label="判定" class="na">時刻に関係しない</td><td data-label="番号の案">—</td></tr>
-<tr><td class="w" data-label="どういう時に出る合図か">瓶に触れた時</td><td data-label="相手">演出用・ダイアハート</td><td data-label="番号">seq 41／42／43（赤黄青）</td><td data-label="演出のどの瞬間に送るか（通常）">0 秒</td><td data-label="混雑（いま）の時刻">0 秒</td><td data-label="今の中身の長さ">0〜2.0 秒 震え → 2.0 秒 弾け → 3.2 秒 光の柱 → 余韻</td><td data-label="短縮で要る長さ"><b>柱まで約 1.3 秒</b>（溜め 0.1 秒＋昇り 1.2 秒）</td><td data-label="判定" class="ng">合っていない</td><td data-label="番号の案"><b>seq 44／45／46</b></td></tr>
-<tr><td class="w" data-label="どういう時に出る合図か">瓶が弾けて解き放った時</td><td data-label="相手">台座</td><td data-label="番号">seq 2／3／4</td><td data-label="演出のどの瞬間に送るか（通常）">3.2 秒</td><td data-label="混雑（いま）の時刻">約 1.3 秒</td><td data-label="今の中身の長さ">約 3 秒の演出 → 余韻ループ（seq 0 まで）</td><td data-label="短縮で要る長さ">—</td><td data-label="判定" class="ok">合っている（実際の瞬間に送るため）</td><td data-label="番号の案">—</td></tr>
-<tr><td class="w" data-label="どういう時に出る合図か">光が戻る時</td><td data-label="相手">演出用・ダイアハート</td><td data-label="番号">seq 51／52／53</td><td data-label="演出のどの瞬間に送るか（通常）">約 41 秒（7 本の例。花の本数で 20〜41 秒）</td><td data-label="混雑（いま）の時刻">約 39 秒</td><td data-label="今の中身の長さ">降りて満ちる → 余韻</td><td data-label="短縮で要る長さ">次の合図まで 4.5 秒（さらに縮める場合は 3.0 秒）</td><td data-label="判定" class="ok">合っている。さらに縮める時だけ要確認</td><td data-label="番号の案">さらに縮める時: seq 54／55／56</td></tr>
-<tr><td class="w" data-label="どういう時に出る合図か">お礼の一輪が出る時（2 回目以降の来場）</td><td data-label="相手">演出用・ダイアハート</td><td data-label="番号">seq 61／62／63</td><td data-label="演出のどの瞬間に送るか（通常）">光が戻ってから 4.5 秒</td><td data-label="混雑（いま）の時刻">光が戻ってから 4.5 秒</td><td data-label="今の中身の長さ">15 秒（通常は待機まで 24.8 秒ある）</td><td data-label="短縮で要る長さ"><b>9.0 秒以内</b>（待機が光が戻って 13.5 秒）。さらに縮める場合は 6.2 秒</td><td data-label="判定" class="ng">合っていない</td><td data-label="番号の案"><b>seq 64／65／66</b></td></tr>
-<tr><td class="w" data-label="どういう時に出る合図か">待機の画面に戻った時（解き放つ前に離した時も）</td><td data-label="相手">台座・演出用・ダイアハート</td><td data-label="番号">seq 0</td><td data-label="演出のどの瞬間に送るか（通常）">光が戻ってから 29.3 秒</td><td data-label="混雑（いま）の時刻">光が戻ってから 13.5 秒</td><td data-label="今の中身の長さ">待機</td><td data-label="短縮で要る長さ">—</td><td data-label="判定" class="na">時刻に関係しない</td><td data-label="番号の案">—</td></tr>
-<tr><td class="w" data-label="どういう時に出る合図か">営業時間が終わった時</td><td data-label="相手">同上</td><td data-label="番号">OFF／seq 99</td><td data-label="演出のどの瞬間に送るか（通常）">21:00 以降（ダイアハートは 1 回、マイコンは 1 分ごと）</td><td data-label="混雑（いま）の時刻">同じ</td><td data-label="今の中身の長さ">消灯</td><td data-label="短縮で要る長さ">—</td><td data-label="判定" class="na">時刻に関係しない</td><td data-label="番号の案">—</td></tr>
-</table>
-<p class="muted">「さらに縮める場合」は、フィナーレ全体を今より詰める案を採ったときの値です（いまの混雑モードでは不要）。親機の尺を縮めると「光が戻る」以降の合図の時刻はそのぶん早まりますが、新しい番号は要りません。</p>
-
-<h2 id="other">3. 短縮と関係しない台（参考）</h2>
-<table class="cards">
-<tr><th>どういう時に出る合図か</th><th>台</th><th>判定</th></tr>
-<tr><td class="w" data-label="どういう時に出る合図か">送らない（照明・台座・ダイアハートへの合図が無い）</td><td data-label="台">チェッカー</td><td data-label="判定" class="na">関係しない</td></tr>
-<tr><td class="w" data-label="どういう時に出る合図か">色を選んだ時にダイアハートへ PLAY R/Y/B、台座へ 置いた seq 1・色 seq 2/3/4・待機 seq 0</td><td data-label="台">受付 01・02</td><td data-label="判定" class="na">受付は縮めていないので関係しない</td></tr>
-</table>
-
-<h2 id="open">確認したいこと</h2>
-<ul>
-<li>フィナーレのダイアハートの中身（seq 41〜63）の今の長さは、こちらに資料が無く、演出用マイコンの仕様（11/30）の長さで書いています。違っていればお知らせください</li>
-<li>屋外の台座の短い版を、どなたが台座に入れるか（台座のプログラムの担当の方）</li>
-<li>番号の案で困る所があれば、案を変えてこちらで合わせます</li>
-</ul>
 </main></body>
 </html>

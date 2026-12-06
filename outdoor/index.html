@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<meta name="description" content="屋外筐体の混雑モード（12 秒）で、マイコン（台座）とダイアハートへ送る番号と反映の状態。">
+<title>屋外 12 秒版の合図</title>
+<style>
+:root{--bg:#f8f6f1;--fg:#222;--muted:#666;--line:#ddd;--hd:#eee8dc;--accent:#b0413e;--box:#fff;--ok:#1f7a3a;--ng:#b3261e;--na:#555}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1b1d;--fg:#e8e8e8;--muted:#aaa;--line:#3a3a3a;--hd:#2a2925;--accent:#e08a7a;--box:#232326;--ok:#6fd08a;--ng:#ff8a80;--na:#bbb}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Yu Gothic UI','Hiragino Sans','Meiryo',sans-serif;line-height:1.7;overflow-wrap:anywhere}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:22px;line-height:1.4;margin:.3em 0}
+h2{font-size:18px;margin:32px 0 8px;border-left:4px solid var(--accent);padding-left:8px}
+h3{font-size:16px;margin:22px 0 6px}
+p,li{font-size:15px}
+.muted{color:var(--muted);font-size:13px}
+.when{background:var(--box);border:1px solid var(--line);border-left:4px solid var(--accent);padding:8px 12px;margin:10px 0;border-radius:4px}
+.when b:first-child{display:block;color:var(--accent);font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+td,th{border:1px solid var(--line);padding:5px 8px;vertical-align:top;text-align:left}
+th{background:var(--hd)}
+td.w{font-weight:bold}
+.ok{color:var(--ok);font-weight:bold}.ng{color:var(--ng);font-weight:bold}.na{color:var(--na);font-weight:bold}
+code{font-family:Consolas,monospace;font-size:.92em;word-break:break-all}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+nav.toc a{border:1px solid var(--line);background:var(--box);border-radius:999px;padding:3px 12px;color:var(--fg);text-decoration:none;font-size:14px}
+/* スマホ幅: 表を 1 行 1 枚のカードにする */
+@media (max-width:720px){
+  table.cards,table.cards tbody,table.cards tr,table.cards td{display:block;width:100%}
+  table.cards tr:first-child{display:none}
+  table.cards tr{border:1px solid var(--line);border-radius:6px;background:var(--box);margin:10px 0;padding:4px 0}
+  table.cards td{border:none;border-bottom:1px dashed var(--line);padding:5px 10px}
+  table.cards td:last-child{border-bottom:none}
+  table.cards td::before{content:attr(data-label);display:block;font-size:12px;color:var(--muted);font-weight:normal}
+  table.cards td.w{background:var(--hd)}
+}
+.st{display:inline-block;border-radius:4px;padding:0 6px;margin:1px 0;font-size:13px;font-weight:bold;white-space:nowrap}
+.st.app{background:#dbeedd;color:#1f5a2c}.st.no{background:#f6dcda;color:#8a1f17}.st.tbd{background:#ece6d6;color:#5b4a1d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .st.app{background:#1f3a25;color:#9be0ad}:root:not([data-theme="light"]) .st.no{background:#4a2220;color:#ffb4ab}:root:not([data-theme="light"]) .st.tbd{background:#3a3424;color:#e6d39a}}
+.big{font-size:20px;font-weight:bold}
+.links{display:grid;gap:12px;margin:20px 0}
+.links a{display:block;border:1px solid var(--line);background:var(--box);border-left:5px solid var(--accent);border-radius:6px;padding:14px 16px;color:var(--fg);text-decoration:none;font-size:18px;font-weight:bold}
+.links a span{display:block;font-size:13px;font-weight:normal;color:var(--muted)}
+</style>
+</head>
+<body><main>
+
+<h1>屋外筐体 混雑モード（12 秒版）の合図<br><span style="font-size:16px">屋外筐体 → マイコン（台座）・ダイアハート</span></h1>
+<p class="muted">2026-12-06 13:00 更新。前村さんの指定（12/6）を基準にしています。反映の状態が変わるたびにこのページを直します。</p>
+<p><a href="../finale/index.html">フィナーレ子機の合図はこちら →</a></p>
+
+<h2>前村さんの指定と反映の状態</h2>
+<table class="cards">
+<tr><th>どういう時に出る合図か</th><th>マイコン（台座）・UDP 7000・2 回</th><th>ダイアハート・UDP 61019・1 回</th><th>反映の状態</th></tr>
+<tr><td class="w" data-label="どういう時に出る合図か">混雑モードの演出が始まった時（<b>赤</b>）</td><td data-label="マイコン（台座）・UDP 7000・2 回"><b>seq 15 / seq 16</b> からランダムに 1 つ</td><td data-label="ダイアハート・UDP 61019・1 回">マイコンと同じ番号</td><td data-label="反映の状態"><span class="st app">アプリに反映済み</span> （屋外の次の版・12/6 12:04 作成。試験用の PC で受けて確認済み）<br><span class="st no">会場は未反映</span> （入れる日時は未定。後藤さんの確認のあと、営業時間外に入れます）</td></tr>
+<tr><td class="w" data-label="どういう時に出る合図か">混雑モードの演出が始まった時（<b>黄</b>）</td><td data-label="マイコン（台座）・UDP 7000・2 回"><b>seq 25 / seq 26</b> からランダムに 1 つ</td><td data-label="ダイアハート・UDP 61019・1 回">マイコンと同じ番号</td><td data-label="反映の状態"><span class="st app">アプリに反映済み</span> （屋外の次の版・12/6 12:04 作成。試験用の PC で受けて確認済み）<br><span class="st no">会場は未反映</span> （入れる日時は未定。後藤さんの確認のあと、営業時間外に入れます）</td></tr>
+<tr><td class="w" data-label="どういう時に出る合図か">混雑モードの演出が始まった時（<b>青</b>）</td><td data-label="マイコン（台座）・UDP 7000・2 回"><b>seq 35 / seq 36</b> からランダムに 1 つ</td><td data-label="ダイアハート・UDP 61019・1 回">マイコンと同じ番号</td><td data-label="反映の状態"><span class="st app">アプリに反映済み</span> （屋外の次の版・12/6 12:04 作成。試験用の PC で受けて確認済み）<br><span class="st no">会場は未反映</span> （入れる日時は未定。後藤さんの確認のあと、営業時間外に入れます）</td></tr>
+<tr><td class="w" data-label="どういう時に出る合図か">上の合図から <b>12.0 秒後</b></td><td data-label="マイコン（台座）・UDP 7000・2 回"><b>seq 0</b>（2 回）</td><td data-label="ダイアハート・UDP 61019・1 回"><b>seq 0</b>（1 回・必ず）</td><td data-label="反映の状態"><span class="st app">アプリに反映済み</span> （屋外の次の版・12/6 12:04 作成。試験用の PC で受けて確認済み）<br><span class="st no">会場は未反映</span> （入れる日時は未定。後藤さんの確認のあと、営業時間外に入れます）</td></tr>
+</table>
+
+<ul>
+<li><b>演出が始まった時</b>＝来場者がランタンを台に置き、色と演出が決まった瞬間です。マイコンとダイアハートへ同じ瞬間に送ります</li>
+<li><b>ランダムは 1 回の演出ごと</b>に 2 つの番号から 1 つを選び、<b>マイコンとダイアハートに同じ番号</b>を送ります。マイコンへの 2 回は約 0.05 秒あけて続けて送ります</li>
+<li><b>12.0 秒</b>は、始まりの合図を送った瞬間から数えます。ダイアハートへは必ず、マイコンへも seq 0 を送ります</li>
+<li>混雑モードを切った時と、<b>7 つそろった回</b>（混雑モードでも約 27 秒の通常の尺）は、下の通常の合図のままです</li>
+<li>宛先（マイコン・ダイアハートのアドレスとポート）は、会場の 7 台とも指定と一致していることを 12/6 朝の起動の記録で確かめました</li>
+</ul>
+
+<h2>いまの会場（未反映の間）</h2>
+<p>会場の 7 台は混雑モード（12 秒）で動いていますが、照明への番号は<b>通常の 23 秒の番号</b>のままです。
+ダイアハートは 12.0 秒で seq 0 を受けて途中で切られ、マイコン（台座）には 12 秒の所で何も届かないので 23 秒まで光っています。
+上の指定は次の版を会場に入れた時から効きます。</p>
+
+<h2>試験用の PC で受けた結果（12/6）</h2>
+<p>次の版を混雑モードで 24 回（赤・黄・青を 8 回ずつ）流し、マイコン役とダイアハート役の 2 つの口で受けた記録です。</p>
+<table class="cards">
+<tr><th>色</th><th>出た番号（回数）</th><th>マイコン／ダイアハートの回数</th><th>seq 0 の秒（始まりから）</th></tr>
+<tr><td class="w" data-label="色">赤（8 回）</td><td data-label="出た番号（回数）">seq 15（3 回）・seq 16（5 回）</td><td data-label="マイコン／ダイアハートの回数">毎回 2 回／1 回（マイコンとダイアハートは同じ番号）</td><td data-label="seq 0 の秒（始まりから）">12.00〜12.02 秒（マイコン 2 回・ダイアハート 1 回）</td></tr>
+<tr><td class="w" data-label="色">黄（8 回）</td><td data-label="出た番号（回数）">seq 25（6 回）・seq 26（2 回）</td><td data-label="マイコン／ダイアハートの回数">毎回 2 回／1 回（マイコンとダイアハートは同じ番号）</td><td data-label="seq 0 の秒（始まりから）">12.01〜12.02 秒（マイコン 2 回・ダイアハート 1 回）</td></tr>
+<tr><td class="w" data-label="色">青（7 回）</td><td data-label="出た番号（回数）">seq 35（2 回）・seq 36（5 回）</td><td data-label="マイコン／ダイアハートの回数">毎回 2 回／1 回（マイコンとダイアハートは同じ番号）</td><td data-label="seq 0 の秒（始まりから）">12.01〜12.02 秒（マイコン 2 回・ダイアハート 1 回）</td></tr>
+</table>
+<p>23 回すべて指定どおりでした（番号・回数・12.0 秒の seq 0）。seq 0 は始まりの合図から <b>12.00〜12.02 秒</b>で届きました。残りの 1 回は試験用の PC が重く、動画の読み込みが間に合わずに演出ごと取りやめた回で、その回は合図も送っていません（今までどおりの動き）。</p>
+
+
+<h2>通常（約 23 秒）の合図（参考・変えません）</h2>
+<table class="cards">
+<tr><th>どういう時に出る合図か</th><th>マイコン（台座）</th><th>ダイアハート</th><th>反映の状態</th></tr>
+<tr><td class="w" data-label="どういう時に出る合図か">通常（約 23 秒）の演出が始まった時</td><td data-label="マイコン（台座）">色の 3 つ（赤 seq 11〜13・黄 21〜23・青 31〜33）からランダムに 1 つ（2 回）</td><td data-label="ダイアハート">演出の種類で seq 11/12・21/22・31/32（1 回）</td><td data-label="反映の状態"><span class="st app">会場に反映済み</span>（今のまま変えません）</td></tr>
+<tr><td class="w" data-label="どういう時に出る合図か">通常の演出の終わり</td><td data-label="マイコン（台座）">送らない（台座が自分で待機へ戻る）</td><td data-label="ダイアハート">23.5 秒後に seq 0（7 つそろった回は 27.5 秒後）</td><td data-label="反映の状態"><span class="st app">会場に反映済み</span>（今のまま）</td></tr>
+<tr><td class="w" data-label="どういう時に出る合図か">営業開始・起動した時</td><td data-label="マイコン（台座）">seq 0（2 回）</td><td data-label="ダイアハート">seq 0（1 回）</td><td data-label="反映の状態"><span class="st app">会場に反映済み</span>（今のまま）</td></tr>
+<tr><td class="w" data-label="どういう時に出る合図か">営業時間が終わった時</td><td data-label="マイコン（台座）">OFF（2 回・1 分ごとに送り直し）</td><td data-label="ダイアハート">seq 99</td><td data-label="反映の状態"><span class="st app">会場に反映済み</span>（今のまま）</td></tr>
+</table>
+
+
+<h2 id="sound">屋外の 12 秒の音（ダイアハート用・21 本）</h2>
+<ul>
+<li>置き場（音 v2）: <a href="https://drive.google.com/drive/folders/16iHGJ6swR25p-8hd7ymFeRSJy-WEUDQB">Google ドライブのフォルダ</a>。中の <code>FlowerPark2026/FromGoto/Outdoor_Sound_20s_20261130_v2/Rush_12s_20261206/</code>（README つき・12.0 秒・48kHz）。ファイル名の番号（例 <code>seq35</code>）は前の案の時の名前です</li>
+<li>23 秒版の音を映像と同じ所で切ってつないだものです。音は台ごとの曲（ファイル名の 1〜7 ＝ Point01〜07）です</li>
+</ul>
+
+</main></body>
+</html>
